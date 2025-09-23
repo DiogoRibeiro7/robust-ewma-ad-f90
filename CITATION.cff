@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "robust-ewma-ad-f90: Streaming EWMA anomaly detection with robust online variance (Fortran 2008)"
+authors:
+  - family-names: Ribeiro
+    given-names: Diogo
+    orcid: "https://orcid.org/0009-0001-2022-7072"
+version: 0.1.0
+date-released: 2025-09-23
+repository-code: "https://github.com/diogoribeiro7/robust-ewma-ad-f90"
+license: MIT
+type: software
+abstract: |
+  Modern Fortran implementation of streaming EWMA anomaly detection with robust, MAD-like online variance and optional Huber clipping. Includes CMake build, demo app, and simple tests.
