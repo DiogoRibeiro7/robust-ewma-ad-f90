@@ -1,0 +1,40 @@
+name: "🔁 Regression report"
+description: Something worked before and now fails
+labels: [bug, regression]
+title: "regression: <short summary>"
+assignees: []
+body:
+  - type: input
+    id: good
+    attributes:
+      label: Last known good version/commit
+      placeholder: v0.1.0 or <sha>
+    validations:
+      required: true
+
+  - type: input
+    id: bad
+    attributes:
+      label: First bad version/commit
+      placeholder: v0.1.1 or <sha>
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Reproduction steps
+      render: shell
+    validations:
+      required: true
+
+  - type: textarea
+    id: bisect
+    attributes:
+      label: Git bisect notes (if attempted)
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs / error messages
+      render: shell
