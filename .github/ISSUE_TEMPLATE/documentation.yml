@@ -1,0 +1,25 @@
+name: "📝 Documentation"
+description: Docs corrections or improvements
+labels: [documentation]
+title: "docs: <short summary>"
+assignees: []
+body:
+  - type: textarea
+    id: location
+    attributes:
+      label: Location
+      description: File/section/link needing updates
+    validations:
+      required: true
+
+  - type: textarea
+    id: change
+    attributes:
+      label: Proposed change
+    validations:
+      required: true
+
+  - type: textarea
+    id: screenshots
+    attributes:
+      label: Screenshots / examples
