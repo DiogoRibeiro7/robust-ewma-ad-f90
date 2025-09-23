@@ -1,0 +1,43 @@
+name: "✨ Feature request"
+description: Suggest an idea or improvement
+labels: [enhancement]
+title: "feat: <short summary>"
+assignees: []
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem statement
+      description: What problem does this feature solve?
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: Describe the API/CLI/behavior you want
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+
+  - type: checkboxes
+    id: scope
+    attributes:
+      label: Scope & impact
+      options:
+        - label: Public API change
+        - label: Backward compatible
+        - label: Requires docs update
+        - label: Requires tests
+        - label: Performance sensitive
+
+  - type: input
+    id: reference
+    attributes:
+      label: References / papers / links
+      placeholder: DOI, arXiv, blog, repo
