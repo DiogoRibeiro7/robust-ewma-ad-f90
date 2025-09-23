@@ -1,0 +1,32 @@
+# Configuration for actions/stale
+
+# Number of days of inactivity before an issue/PR is marked stale
+daysUntilStale: 60
+
+# Number of days after being marked stale before being closed
+daysUntilClose: 7
+
+# Only issues/PRs with these labels are exempt from stale automation
+exemptLabels:
+  - pinned
+  - security
+  - help-wanted
+
+# Label to apply when marking as stale
+staleLabel: stale
+
+# Comment to post when marking as stale
+markComment: >
+  This issue/PR has been automatically marked as stale due to inactivity
+  for 60 days. It will be closed in 7 days unless there is further activity.
+
+# Comment to post when closing a stale issue/PR
+closeComment: >
+  Closing this issue/PR as it has been inactive for too long.
+  Please reopen if this is still relevant.
+
+# Limit the number of operations per run
+operationsPerRun: 30
+
+# Run on issues, PRs, or both
+only: issues
