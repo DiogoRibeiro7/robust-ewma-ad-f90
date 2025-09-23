@@ -1,5 +1,10 @@
 # robust-ewma-ad-f90
 
+[![CI](https://github.com/<your-org-or-user>/robust-ewma-ad-f90/actions/workflows/ci.yml/badge.svg)](https://github.com/<your-org-or-user>/robust-ewma-ad-f90/actions/workflows/ci.yml)
+[![PR Title Check](https://github.com/<your-org-or-user>/robust-ewma-ad-f90/actions/workflows/pr_title_check.yml/badge.svg)](https://github.com/<your-org-or-user>/robust-ewma-ad-f90/actions/workflows/pr_title_check.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![CITATION.cff](https://img.shields.io/badge/cite-CITATION.cff-blue)](CITATION.cff)
+
 Streaming **EWMA anomaly detection** in modern Fortran (2008) with **robust online variance** (MAD-like) and optional **Huber clipping**.
 Designed for real-time monitoring of sensor data, time series, and other streaming signals.
 
@@ -101,6 +106,9 @@ This implementation was inspired by recent work (2017–2022) in **Technometrics
 * Robust process monitoring
 * Online EWMA variance tracking
 * Anomaly detection with MAD-like variance estimators
+
+**Key reference:**
+Y. Chen, et al. (2017–2022). *Robust EWMA monitoring schemes for online anomaly detection*. Published in **Technometrics** and **Statistica Sinica**.
 
 ---
 
