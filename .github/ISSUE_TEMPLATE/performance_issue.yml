@@ -1,0 +1,42 @@
+name: "🚀 Performance issue"
+description: Report a performance regression or optimization opportunity
+labels: [performance]
+title: "perf: <short summary>"
+assignees: []
+body:
+  - type: textarea
+    id: context
+    attributes:
+      label: Context
+      description: What operation is slow? Where is the bottleneck suspected?
+
+  - type: textarea
+    id: benchmark
+    attributes:
+      label: Benchmark script & results
+      render: shell
+      placeholder: |
+        # commands + timings
+        time ./build/demo ...
+
+  - type: textarea
+    id: dataset
+    attributes:
+      label: Input size / dataset
+      description: Matrix/vector sizes, stream length, etc.
+
+  - type: checkboxes
+    id: flags
+    attributes:
+      label: Build flags tested
+      options:
+        - label: -O3 -march=native
+        - label: -ffast-math (acknowledge risks)
+        - label: LTO / IPO
+
+  - type: textarea
+    id: profile
+    attributes:
+      label: Profiling output
+      render: shell
+      description: gprof/perf/VTune/Callgrind excerpts if available
