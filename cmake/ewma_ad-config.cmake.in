@@ -1,0 +1,76 @@
+# ewma_ad-config.cmake.in
+# Package configuration file for robust-ewma-ad-f90
+
+@PACKAGE_INIT@
+
+# Package information
+set(EWMA_AD_VERSION "@PROJECT_VERSION@")
+set(EWMA_AD_VERSION_MAJOR "@PROJECT_VERSION_MAJOR@")
+set(EWMA_AD_VERSION_MINOR "@PROJECT_VERSION_MINOR@")
+set(EWMA_AD_VERSION_PATCH "@PROJECT_VERSION_PATCH@")
+
+# Compiler information used to build the package
+set(EWMA_AD_Fortran_COMPILER_ID "@CMAKE_Fortran_COMPILER_ID@")
+set(EWMA_AD_Fortran_COMPILER_VERSION "@CMAKE_Fortran_COMPILER_VERSION@")
+
+# Build configuration
+set(EWMA_AD_BUILD_TYPE "@CMAKE_BUILD_TYPE@")
+
+# Features that were enabled during build
+set(EWMA_AD_OPENMP_ENABLED @ENABLE_OPENMP@)
+set(EWMA_AD_COARRAYS_ENABLED @ENABLE_COARRAYS@)
+
+# Check if we have the same compiler
+if(NOT CMAKE_Fortran_COMPILER_ID STREQUAL EWMA_AD_Fortran_COMPILER_ID)
+    message(WARNING 
+        "ewma_ad was built with ${EWMA_AD_Fortran_COMPILER_ID} but you're using ${CMAKE_Fortran_COMPILER_ID}. "
+        "This may cause compatibility issues.")
+endif()
+
+# Set up import paths
+set_and_check(EWMA_AD_INCLUDE_DIR "@PACKAGE_CMAKE_INSTALL_INCLUDEDIR@")
+set_and_check(EWMA_AD_LIB_DIR "@PACKAGE_CMAKE_INSTALL_LIBDIR@")
+
+# Import the targets
+include("${CMAKE_CURRENT_LIST_DIR}/ewma_ad-targets.cmake")
+
+# Define the main library target alias
+if(NOT TARGET ewma_ad::ewma_ad)
+    add_library(ewma_ad::ewma_ad ALIAS ewma_ad)
+endif()
+
+# Handle OpenMP dependency if it was enabled
+if(EWMA_AD_OPENMP_ENABLED)
+    find_dependency(OpenMP REQUIRED)
+endif()
+
+# Provide information about available components
+set(EWMA_AD_COMPONENTS ewma_ad)
+
+# Check that all requested components are available
+check_required_components(ewma_ad)
+
+# Usage information
+if(NOT TARGET ewma_ad::ewma_ad)
+    message(FATAL_ERROR "ewma_ad library target not found!")
+endif()
+
+# Provide some helpful information
+message(STATUS "Found ewma_ad: ${EWMA_AD_VERSION}")
+message(STATUS "  Include directories: ${EWMA_AD_INCLUDE_DIR}")
+message(STATUS "  Libraries: ewma_ad::ewma_ad")
+
+# Set variables for compatibility
+set(EWMA_AD_FOUND TRUE)
+set(EWMA_AD_LIBRARIES ewma_ad::ewma_ad)
+set(EWMA_AD_INCLUDE_DIRS ${EWMA_AD_INCLUDE_DIR})
+
+# Print feature summary if requested
+if(EWMA_AD_VERBOSE)
+    message(STATUS "ewma_ad configuration summary:")
+    message(STATUS "  Version: ${EWMA_AD_VERSION}")
+    message(STATUS "  Built with: ${EWMA_AD_Fortran_COMPILER_ID} ${EWMA_AD_Fortran_COMPILER_VERSION}")
+    message(STATUS "  Build type: ${EWMA_AD_BUILD_TYPE}")
+    message(STATUS "  OpenMP enabled: ${EWMA_AD_OPENMP_ENABLED}")
+    message(STATUS "  Coarrays enabled: ${EWMA_AD_COARRAYS_ENABLED}")
+endif()
