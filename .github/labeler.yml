@@ -1,0 +1,21 @@
+# Label PRs based on changed paths
+
+enhancement:
+  - changed-files:
+      - any-glob-to-any-file: ['src/**', 'app/**']
+
+bug:
+  - changed-files:
+      - any-glob-to-any-file: ['src/**']
+
+documentation:
+  - changed-files:
+      - any-glob-to-any-file: ['README.md', 'docs/**']
+
+performance:
+  - changed-files:
+      - any-glob-to-any-file: ['src/**']
+
+ci:
+  - changed-files:
+      - any-glob-to-any-file: ['.github/**', 'CMakeLists.txt', 'cmake/**']
