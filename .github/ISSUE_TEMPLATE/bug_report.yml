@@ -1,0 +1,92 @@
+name: "🐞 Bug report"
+description: Report a reproducible problem
+labels: [bug]
+title: "bug: <short summary>"
+assignees: []
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for filing a bug! Please complete the form below so we can reproduce.
+
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: Pre-flight
+      options:
+        - label: I am using the latest commit on `main` or the latest release
+          required: true
+        - label: I searched existing issues and didn't find a duplicate
+          required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: Version / commit
+      placeholder: e.g., v0.1.0 or 1a2b3c4
+    validations:
+      required: true
+
+  - type: dropdown
+    id: compiler
+    attributes:
+      label: Compiler & version
+      options:
+        - gfortran (version in output)
+        - ifx/ifort (version in output)
+        - flang/llvm (version in output)
+        - other
+    validations:
+      required: true
+
+  - type: input
+    id: os
+    attributes:
+      label: OS
+      placeholder: e.g., Ubuntu 24.04, macOS 14.5, Windows + MSYS2
+    validations:
+      required: true
+
+  - type: textarea
+    id: repro
+    attributes:
+      label: Minimal reproducible example
+      description: A few lines of Fortran/CMake/CLI that triggers the bug
+      render: shell
+      placeholder: |
+        cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+        cmake --build build
+        ./build/demo ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior & logs
+      render: shell
+    validations:
+      required: true
+
+  - type: textarea
+    id: env
+    attributes:
+      label: Environment
+      description: Output of the following commands
+      render: shell
+      placeholder: |
+        gfortran --version
+        cmake --version
+        uname -a
+
+  - type: textarea
+    id: extra
+    attributes:
+      label: Additional context
