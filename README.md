@@ -505,11 +505,23 @@ If you use this software in your research, please cite:
 }
 ```
 
-### Related Publications
+### Theoretical Foundation
 
-- Chen, Y., et al. (2017-2022). _Robust EWMA monitoring schemes for online anomaly detection_. **Technometrics** and **Statistica Sinica**.
-- Huber, P.J. (1964). _Robust estimation of a location parameter_. **Annals of Mathematical Statistics**.
-- Welford, B.P. (1962). _Note on a method for calculating corrected sums of squares and products_. **Technometrics**.
+This implementation is based on well-established statistical methods:
+
+**EWMA Control Charts:**
+- Roberts, S.W. (1959). "Control chart tests based on geometric moving averages." *Technometrics*, 1(3), 239-250.
+- Lucas, J.M. & Saccucci, M.S. (1990). "Exponentially weighted moving average control schemes: Properties and enhancements." *Technometrics*, 32(1), 1-29.
+
+**Robust Statistics:**
+- Huber, P.J. (1964). "Robust estimation of a location parameter." *Annals of Mathematical Statistics*, 35(1), 73-101.
+- Rousseeuw, P.J. & Croux, C. (1993). "Alternatives to the median absolute deviation." *Journal of the American Statistical Association*, 88(424), 1273-1283.
+
+**Online Variance Estimation:**
+- Welford, B.P. (1962). "Note on a method for calculating corrected sums of squares and products." *Technometrics*, 4(3), 419-420.
+
+**Modern Applications:**
+- Zhou, Z.G. & Tang, P. (2016). "Improving time series anomaly detection based on exponentially weighted moving average (EWMA) of season-trend model residuals." *IEEE IGARSS*, 3414-3417.
 
 --------------------------------------------------------------------------------
 
@@ -518,7 +530,7 @@ If you use this software in your research, please cite:
 - **Fortran Standards Committee** for the excellent Fortran 2008 standard
 - **Contributors** to the open-source scientific computing ecosystem
 - **Reviewers and users** who provided valuable feedback
-- **Academic researchers** whose work inspired this implementation
+- **Academic researchers** whose foundational work in robust statistics and control theory made this implementation possible
 
 --------------------------------------------------------------------------------
 
@@ -527,7 +539,7 @@ If you use this software in your research, please cite:
 - **Documentation**: [GitHub Pages](https://diogoribeiro7.github.io/robust-ewma-ad-f90/)
 - **Issues**: [GitHub Issues](https://github.com/diogoribeiro7/robust-ewma-ad-f90/issues)
 - **Discussions**: [GitHub Discussions](https://github.com/diogoribeiro7/robust-ewma-ad-f90/discussions)
-- **Email**: diogo.ribeiro@example.com
+- **Email**: diogo.debastos.ribeiro@gmail.com
 
 --------------------------------------------------------------------------------
 
