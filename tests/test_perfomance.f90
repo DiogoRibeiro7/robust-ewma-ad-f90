@@ -109,7 +109,7 @@ contains
     logical :: flags_batch(N_BATCH)
     real(real64) :: x, z, batch_time, individual_time, speedup
     logical :: flag
-    integer :: i, n_batches
+    integer :: i, j, n_batches
 
     write(output_unit, '(a)') ''
     write(output_unit, '(a)') 'Batch Processing Benchmark:'
