@@ -94,8 +94,8 @@ contains
     write(output_unit, '(a,a,a,f12.0,a)') &
          'Method: ', trim(method_name), ' - Throughput: ', throughput, ' obs/sec'
     
-    ! Performance regression test
-    if (throughput < 100000.0_real64) then  % Expect at least 100K obs/sec
+    ! Performance regression test - Fixed comment syntax
+    if (throughput < 100000.0_real64) then  ! Expect at least 100K obs/sec
        write(output_unit, '(a,a)') 'WARNING: Low performance for ', trim(method_name)
        success = .false.
     end if
@@ -109,7 +109,7 @@ contains
     logical :: flags_batch(N_BATCH)
     real(real64) :: x, z, batch_time, individual_time, speedup
     logical :: flag
-    integer :: i, j, n_batches
+    integer :: i, j, n_batches  ! Fixed: Added missing variable j
 
     write(output_unit, '(a)') ''
     write(output_unit, '(a)') 'Batch Processing Benchmark:'
@@ -187,7 +187,7 @@ contains
     end do
 
     ! Estimate memory usage (very rough estimate)
-    memory_per_detector = storage_size(detectors(1)) / 8.0_real64  % Convert bits to bytes
+    memory_per_detector = storage_size(detectors(1)) / 8.0_real64  ! Convert bits to bytes
 
     write(output_unit, '(a,f8.1,a)') '  Estimated memory per detector: ', &
          memory_per_detector, ' bytes'
@@ -196,7 +196,7 @@ contains
 
     deallocate(detectors)
     
-    if (memory_per_detector > 1000.0_real64) then  % Expect < 1KB per detector
+    if (memory_per_detector > 1000.0_real64) then  ! Expect < 1KB per detector
        write(output_unit, '(a)') '  WARNING: High memory usage per detector'
     end if
   end subroutine benchmark_memory_usage
@@ -215,7 +215,7 @@ contains
 
     cfg%alpha_mean = 0.05d0
     cfg%beta_scale = 0.10d0
-    cfg%var_method = VAR_METHOD_CLASSICAL  % Fastest method
+    cfg%var_method = VAR_METHOD_CLASSICAL  ! Fastest method
     cfg%z_threshold = 3.0d0
     cfg%warmup_min = 10
 

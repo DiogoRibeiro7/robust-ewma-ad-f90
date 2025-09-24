@@ -13,10 +13,10 @@
 !>   - Comprehensive validation and error handling
 !
 !> References:
-!>   - Robust streaming variance: Technometrics / Statistica Sinica (2017–2022)
-!>   - Huber robust statistics: Huber, P.J. (1964)
-!>   - Welford's algorithm: Welford, B.P. (1962)
-!>   - MAD-based robust scale: Rousseeuw & Croux (1993)
+!>   - Roberts, S.W. (1959) Control chart tests based on geometric moving averages
+!>   - Huber, P.J. (1964) Robust estimation of a location parameter
+!>   - Welford, B.P. (1962) Note on a method for calculating corrected sums of squares and products
+!>   - Rousseeuw & Croux (1993) Alternatives to the median absolute deviation
 !
 module ewma_ad
   use iso_fortran_env, only: real64, int32, error_unit
@@ -28,12 +28,14 @@ module ewma_ad
   public :: init, reset, update, update_batch, zscore, is_anomaly
   public :: get_statistics, validate_params, set_adaptive_threshold
   public :: export_state, import_state
+  ! Export variance method constants
+  public :: VAR_METHOD_CLASSICAL, VAR_METHOD_ROBUST, VAR_METHOD_WELFORD
 
   ! Constants
   real(real64), parameter :: PI = acos(-1.0_real64)
   real(real64), parameter :: MAD_TO_SIGMA = 1.4826_real64  ! Normal distribution conversion
   real(real64), parameter :: SQRT_2PI = sqrt(2.0_real64 * PI)
-  real(real64), parameter :: EPSILON = epsilon(1.0_real64)
+  real(real64), parameter :: EPSILON = 2.2204460492503131d-16  ! Smallest positive number such that 1.0 + EPSILON /= 1.0
   integer, parameter :: MAX_WARMUP = 1000  ! Sanity limit
 
   ! Enumeration for variance methods
